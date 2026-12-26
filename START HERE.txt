@@ -1,0 +1,78 @@
+﻿SMARTFILL BETA (version 3.4.1 beta 1, 25 December 2026)
+
+SmartFill is a Chrome extension that types your saved details into job
+applications. You check each form and press Submit yourself. It never submits.
+This is a test version, newer than the one in the Chrome Web Store.
+Built by aftermaxth. Only download it from https://github.com/aftermaxth/smartfill-beta
+
+Unzip the whole folder first and keep it somewhere it can stay, such as
+Documents. If you move or delete it, the extension stops working.
+
+
+PART 1: THE EXTENSION (about 5 minutes, everyone)
+
+1. If you have SmartFill from the store, turn it off at chrome://extensions,
+   or both will try to fill the same form.
+2. In Chrome, type chrome://extensions in the address bar and press Enter.
+3. Turn on "Developer mode" at the top right.
+4. Press "Load unpacked" and pick the folder "1 SmartFill extension".
+5. Press the puzzle piece at the top right of Chrome and pin SmartFill Beta.
+6. Click its icon, open the side panel, and type your details under "My info".
+7. Try it on a made-up company:
+   https://aftermaxth.github.io/smartfill/try.html
+   Press Fill, then read what it filled.
+
+You can stop here. It already works on real applications.
+
+
+PART 2: YOUR AI WRITES THE LONGER ANSWERS (optional)
+
+Easy way, with any AI (ChatGPT, Claude, Gemini and so on): in the panel press
+"Ask a chat AI", paste it into your AI, then paste its answer back into the
+panel.
+
+Automatic way, for an AI app on your computer:
+1. Install Node.js 18 or newer from https://nodejs.org
+2. Add the folder "2 Chat link" to your AI app.
+   Claude Desktop: Settings, Extensions, Advanced settings, Install unpacked
+   extension, and pick the folder. Leave the ID box empty.
+   Other apps: put the real path in the place of PATH.
+     Claude Code:  claude mcp add --scope user smartfill -- node "PATH/2 Chat link/smartfill-link.mjs"
+     Gemini CLI:   gemini mcp add -s user smartfill node "PATH/2 Chat link/smartfill-link.mjs"
+     Codex:        codex mcp add smartfill -- node "PATH/2 Chat link/smartfill-link.mjs"
+     OpenCode:     opencode mcp add smartfill -- node "PATH/2 Chat link/smartfill-link.mjs"
+3. Open an application and the SmartFill panel, then ask your AI: "fill the
+   application open in SmartFill". It shows a code. Type it into the panel.
+Only the Claude apps have been tried so far.
+
+
+PART 3: THE SKILL (optional)
+
+The skill teaches your AI the whole job: your profile and resume, finding and
+checking jobs, filling, keeping a tracker, and follow-ups.
+   Claude apps: upload "3 Skill/smartfill.skill" where you manage skills.
+   Claude Code: copy the folder "3 Skill/smartfill" into  .claude/skills  in
+   your user folder.
+   Gemini CLI, Codex, ChatGPT desktop app, OpenCode: copy the folder
+   "3 Skill/smartfill" into  .agents/skills  in your user folder.
+Restart the app and say: "help me apply to jobs with SmartFill".
+The tracker part needs Python 3.10 or newer. Your AI will tell you.
+
+
+GOOD TO KNOW
+
+- Read every form before you press Submit. It is a beta and can be wrong.
+- Never give it passwords, ID numbers, card numbers or codes. It skips those.
+- Your info stays in Chrome on your computer. What you give an AI goes to the
+  company behind that AI. Details: PRIVACY.md
+- It does not update by itself. New versions are at
+  https://github.com/aftermaxth/smartfill-beta/releases
+- Remove it: chrome://extensions, SmartFill Beta, Remove. That deletes My info.
+
+
+WHAT TO SEND BACK
+
+Open an issue at https://github.com/aftermaxth/smartfill-beta/issues
+or reply to the person who sent you this, with: the job site (a link is best),
+the question that went wrong, what it typed, and what it should have typed.
+Issues are public, so leave out or cover your personal details.

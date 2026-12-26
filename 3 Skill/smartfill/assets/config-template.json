@@ -1,0 +1,17 @@
+{
+ "home": "",
+ "sign_name": "",
+ "intro": "",
+ "tracker_pattern": "Job_Tracker_{n}.xlsx",
+ "followup_days": 14,
+ "resume_rules": "resume-rules.json",
+ "banned_phrases": [],
+ "one_line_topics": [],
+ "company_families": {
+  "alphabet": "alphabet|google|youtube|deepmind",
+  "meta": "meta platforms|facebook|instagram|whatsapp"
+ },
+ "facts_files": [
+  "profile.md"
+ ]
+}

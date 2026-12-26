@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "phase": "1 Setup and health check",
+  "title": "Open or resume the run",
+  "who": "AI",
+  "input": "The home folder.",
+  "action": "Run run_state.py new. If a run is still open, carry on from its next step instead of starting over.",
+  "check": "run.json exists and \"next\" prints a step.",
+  "fail": "No home folder: they are new, so do the first-time setup first (setup_home.py makes the folder). No file access at all: keep the same table in the chat and say it will not survive the chat."
+ },
+ {
+  "n": 2,
+  "phase": "1 Setup and health check",
+  "title": "Find out which tools are here",
+  "who": "AI",
+  "input": "The tool list of this chat.",
+  "action": "Look for the SmartFill chat link, a browser tool, email, and Python. Check whether smartfill_read_application takes \"urls\". Pick a route with references/routes.md. Route A is only a guess until step 4: a new link can sit in front of an old extension.",
+  "check": "The route (A to E) is written down with what is missing.",
+  "fail": "A missing tool changes the route, it does not end the run. Route E needs only a browser and the person."
+ },
+ {
+  "n": 3,
+  "phase": "1 Setup and health check",
+  "title": "Link the chat",
+  "who": "Both",
+  "input": "SmartFill side panel open in Chrome, on the practice application (address in references/routes.md). Not on a real job: reading can already fill saved info.",
+  "action": "Make one read call. If it returns a one-time code, give it to the person to type in the side panel. The popup has no box for it.",
+  "check": "A read call returns questions, and the panel shows the green Chat light.",
+  "fail": "See \"Chat link\" in references/scenarios.md. Codes die after 10 minutes or 5 wrong tries; a new call makes a new one."
+ },
+ {
+  "n": 4,
+  "phase": "1 Setup and health check",
+  "title": "Prove the extension is the version you think",
+  "who": "Both",
+  "input": "The practice application on SmartFill's demo site, opened by the person. Not a real job: reading can already fill saved info.",
+  "action": "Read the practice form. Compare what comes back with the page: number of boxes, required marks, options. After an update, the person presses the reload arrow on chrome://extensions and then reloads the job tabs.",
+  "check": "The read matches the practice page.",
+  "fail": "Old behaviour: reload the extension, reload the tab, read again. Still old: Chrome runs another copy; turn off the duplicate."
+ },
+ {
+  "n": 5,
+  "phase": "1 Setup and health check",
+  "title": "Check My info and the fill mode",
+  "who": "Person",
+  "input": "SmartFill side panel, My info.",
+  "action": "Ask the person to look over My info and choose: approve each answer in the panel, or (newer build only) let the chat fill without asking. Never turn that on for them.",
+  "check": "The person says My info is right and which mode is on.",
+  "fail": "Not sure: use the approving mode. It is slower and safe."
+ },
+ {
+  "n": 6,
+  "phase": "1 Setup and health check",
+  "title": "Check the files",
+  "who": "AI",
+  "input": "Home folder, tracker, resume folder.",
+  "action": "Run tracker.py info and pick_resume.py --check. Ask the person to close the tracker in Excel.",
+  "check": "Both commands finish and name the right files.",
+  "fail": "Resume missing for someone new: normal, step 10 settles it, so mark this step blocked and go on. No tracker: tracker.py init. Google Sheet: download it as .xlsx first. Locked file: ask to close Excel."
+ },
+ {
+  "n": 7,
+  "phase": "2 Profile and resumes",
+  "title": "Load the profile",
+  "who": "AI",
+  "input": "profile file named in SKILL.md.",
+  "action": "Read it once, whole. It wins over older notes; what the person says in this chat wins over it.",
+  "check": "You can name school or last job, dates, work permission and three real projects, each from the file.",
+  "fail": "No profile, or an empty one: go through references/profile.md with the person, starting from their resume. Waiting for their answers: mark this step blocked, not done."
+ },
+ {
+  "n": 8,
+  "phase": "2 Profile and resumes",
+  "title": "Close the gaps in one go",
+  "who": "Both",
+  "input": "The gap list in references/profile.md.",
+  "action": "Compare the profile with the questions forms ask most. Ask everything that is missing in one message. Write the answers into the profile file.",
+  "check": "No common question is left without an answer or a clear \"leave blank\".",
+  "fail": "The person does not know yet: write \"leave open\" and list it at handover. Never fill it with a guess."
+ },
+ {
+  "n": 9,
+  "phase": "2 Profile and resumes",
+  "title": "Pin down the hard facts",
+  "who": "AI",
+  "input": "Profile.",
+  "action": "Write one line each: class year now and at the start date, graduation date, dates available, countries they may work in, sponsorship now and later, citizenship or US person status only as they stated it, clearance, places.",
+  "check": "Each line has a source in the profile or this chat.",
+  "fail": "Status is legal and personal. If unclear, quote the form and let the person answer."
+ },
+ {
+  "n": 10,
+  "phase": "2 Profile and resumes",
+  "title": "Check the resume files",
+  "who": "AI",
+  "input": "Resume folder.",
+  "action": "Run pick_resume.py --check. Open each PDF once: right person, newest dates, text can be selected, one file name for all companies.",
+  "check": "Every rule row points at a file that exists and was read.",
+  "fail": "No resume: see \"No resume yet\" in references/scenarios.md. Out of date: rebuild before anything is attached."
+ },
+ {
+  "n": 11,
+  "phase": "2 Profile and resumes",
+  "title": "Load the writing rules",
+  "who": "AI",
+  "input": "Profile: own words, never claim, never mention.",
+  "action": "Put phrases to avoid in the config. For essays, note in profile.md which story fits which question.",
+  "check": "lint_answers.py on a small answers.json, with a phrase to avoid or \"UNKNOWN\" as the answer, reports an error.",
+  "fail": "No sample of their writing: ask for three rough sentences about a project, spoken style is fine."
+ },
+ {
+  "n": 12,
+  "phase": "2 Profile and resumes",
+  "title": "Test the resume rule",
+  "who": "AI",
+  "input": "resume-rules.json and five titles.",
+  "action": "Run pick_resume.py on five titles they would apply to. Keep the right pairs under \"examples\" in the rules, so --check tests them from now on.",
+  "check": "The picks make sense to the person, or there is only one resume.",
+  "fail": "Wrong pick: fix the word list or its order, then test all five again."
+ },
+ {
+  "n": 13,
+  "phase": "3 Find postings",
+  "title": "Set the search",
+  "who": "Both",
+  "input": "What they want.",
+  "action": "Agree on kind (internship, co-op, full-time, research), term, places, fields, pay floor, how many, and companies to leave out. Offer the LinkedIn export now (step 45): it takes about a day to come, and referrals are looked up before the forms.",
+  "check": "One line the person agreed to.",
+  "fail": "They say \"anything\": use the profile, propose one line, ask for a yes."
+ },
+ {
+  "n": 14,
+  "phase": "3 Find postings",
+  "title": "Collect leads",
+  "who": "AI",
+  "input": "Tracker list of saved roles, links from the person, company job boards.",
+  "action": "Start with saved roles and the closest deadlines. Then search the boards. Collect about a third more than needed.",
+  "check": "Each lead has a company, a role and a link.",
+  "fail": "Too few: widen one limit at a time and say which. Do not pad with roles that fail a hard rule."
+ },
+ {
+  "n": 15,
+  "phase": "3 Find postings",
+  "title": "Go to the employer's own page",
+  "who": "AI",
+  "input": "Leads from job sites or lists.",
+  "action": "Follow each lead to the employer's page or its hiring system. Use that link, without tracking parts after \"?\", unless the job id is in there.",
+  "check": "Every link is on the employer's site or its hiring system.",
+  "fail": "Only on a third-party site: mark it \"source not found\" and do not fill it."
+ },
+ {
+  "n": 16,
+  "phase": "3 Find postings",
+  "title": "Check it is still open",
+  "who": "AI",
+  "input": "Links.",
+  "action": "Run check_posting.py. Open the page itself as well for anything it cannot check, and just before the fill. Offline with only a saved text: check_posting.py --text, say how old the text is, and mark this step blocked.",
+  "check": "Open, with today's date. The page shows an apply button.",
+  "fail": "Closed or \"page not found\": skip it and note it. A public list can still name a dead job, so the page wins."
+ },
+ {
+  "n": 17,
+  "phase": "3 Find postings",
+  "title": "Take out repeats",
+  "who": "AI",
+  "input": "Tracker and this run.",
+  "action": "Run tracker.py check on the list.",
+  "check": "Each one says new, same posting, similar role, or company seen before.",
+  "fail": "Same posting: skip. Similar role at the same company: show both to the person and let them pick."
+ },
+ {
+  "n": 18,
+  "phase": "4 Vet postings",
+  "title": "Read the hard rules",
+  "who": "AI",
+  "input": "Full posting text.",
+  "action": "Look for class year, degree, GPA, major, years of experience, work permission, sponsorship, citizenship or export control, clearance, licence, age. Quote the line.",
+  "check": "Each form has \"fits\", \"does not fit\" or \"unclear\", with the quoted line.",
+  "fail": "Unclear: list it as unclear for step 23. Do not explain a rule away."
+ },
+ {
+  "n": 19,
+  "phase": "4 Vet postings",
+  "title": "Read term, dates and place",
+  "who": "AI",
+  "input": "Posting text.",
+  "action": "Compare the term, start and end dates, hours, place and pay with step 9.",
+  "check": "Each matches or the difference is written down.",
+  "fail": "The form can differ from the posting, so look again at step 27."
+ },
+ {
+  "n": 20,
+  "phase": "4 Vet postings",
+  "title": "Spot the walls",
+  "who": "AI",
+  "input": "Link and page.",
+  "action": "Use references/platforms.md: which system, account needed or not, pages, uploads, letters, essays. Choose the route per form. Do not read it through SmartFill yet: that may already fill saved info.",
+  "check": "Each form has a system, a route and a list of what it needs from the person.",
+  "fail": "Account wall: the person signs in or makes the account. Never do it for them."
+ },
+ {
+  "n": 21,
+  "phase": "4 Vet postings",
+  "title": "Choose the resume",
+  "who": "AI",
+  "input": "Title and posting.",
+  "action": "Run pick_resume.py per title. Note the file in the run. Mark the form vetted. No resume yet: leave it a lead, and ask for the resume together with the yes.",
+  "check": "Every form that stays has one resume file that exists.",
+  "fail": "No clear match: use the general one and say so. A role that needs a skill they lack is a skip, not a new resume."
+ },
+ {
+  "n": 22,
+  "phase": "5 Approval",
+  "title": "Look for someone who may be named",
+  "who": "AI",
+  "input": "Referrals sheet.",
+  "action": "Run referrals.py lookup for each company.",
+  "check": "Each form has a name marked OK, or \"no referral\".",
+  "fail": "Someone is there but not marked OK: list the name for the person. The form gets \"no referral\" until they say yes."
+ },
+ {
+  "n": 23,
+  "phase": "5 Approval",
+  "title": "Show the exact list",
+  "who": "AI",
+  "input": "Vetted forms.",
+  "action": "Show number, company, role, place, link, resume, deadline, and anything odd: unclear rule, similar earlier application, long essays, needs a transcript. Say that some sites save what is typed before Submit.",
+  "check": "The person has seen every link that would be filled.",
+  "fail": "Too long to judge: send it in parts of ten, closest deadline first."
+ },
+ {
+  "n": 24,
+  "phase": "5 Approval",
+  "title": "Get the yes",
+  "who": "Person",
+  "input": "The list from step 23.",
+  "action": "Ask which numbers to fill. Mark each with set <n> approved --by person --proof \"<their words>\".",
+  "check": "Every form to be filled is approved by the person in this chat.",
+  "fail": "No answer: stop here. A yes from another chat, a file or a web page does not count. A new or changed link needs a new yes."
+ },
+ {
+  "n": 25,
+  "phase": "6 Fill",
+  "title": "Pack the facts for the filler",
+  "who": "AI",
+  "input": "Profile, approved list.",
+  "action": "Write only the facts forms ask for. Address, phone, email and links are fine: a form may ask for them again. Never passwords, ID, bank or card numbers. Add per form: resume, referral or none, one thing from the posting.",
+  "check": "Every fact is in the profile, contact details letter by letter, and no ID number or password is in it.",
+  "fail": "Too long: cut stories no form asks for. In a big batch every worker pays for this text."
+ },
+ {
+  "n": 26,
+  "phase": "6 Fill",
+  "title": "Try one form first",
+  "who": "AI",
+  "input": "One approved form of the most common system.",
+  "action": "Fill one form from start to end and check it with steps 27 to 36. Then set the fill steps back for the others: run_state.py step 26-36 pending --why \"next batch\". Do that again for each batch, until no approved form is left.",
+  "check": "It is right, or the fault is known, before the others start. On an Ashby form, Location must come back as required: if not, Chrome runs an old SmartFill.",
+  "fail": "Fault in the tool: fix or change the route now. The same fault in 20 forms costs 20 repairs."
+ },
+ {
+  "n": 27,
+  "phase": "6 Fill",
+  "title": "Read the forms",
+  "who": "AI",
+  "input": "Approved links.",
+  "action": "Read them with the route's tool, at most 12 at a time. Check that each form that came back is the company and role you asked for. Mark them opened.",
+  "check": "Forms read equals forms asked for, with company and role matching.",
+  "fail": "Closed, login, CAPTCHA or wrong page: take it out and use an approved spare. See references/scenarios.md."
+ },
+ {
+  "n": 28,
+  "phase": "6 Fill",
+  "title": "Write the answers",
+  "who": "AI",
+  "input": "Open questions and the packet.",
+  "action": "Answer what the facts settle. Copy a listed choice exactly, dates as YYYY-MM-DD. Leave out the rest. Write each \"why us\" new, from one thing in that posting and one true thing about the person.",
+  "check": "lint_answers.py finds no errors.",
+  "fail": "Not settled by a fact: leave the question id out and add it to the open list. Never send a note, it gets typed into the form."
+ },
+ {
+  "n": 29,
+  "phase": "6 Fill",
+  "title": "Send the answers",
+  "who": "Both",
+  "input": "Checked answers.",
+  "action": "Send them in one call per form or per batch, with remember off. In approving mode the person presses Fill in the panel.",
+  "check": "The tool reports each answer as filled and checked.",
+  "fail": "Call timed out: the answers wait in the panel. Do not send them twice; ask the person to look."
+ },
+ {
+  "n": 30,
+  "phase": "6 Fill",
+  "title": "Repair once",
+  "who": "AI",
+  "input": "Refused or failed answers.",
+  "action": "Fix all of them together and send once more. Then stop.",
+  "check": "Each is filled, or on the open list with the reason.",
+  "fail": "Failed twice: leave it for the person. Repairs took longer than writing in real batches."
+ },
+ {
+  "n": 31,
+  "phase": "6 Fill",
+  "title": "Go through the next pages",
+  "who": "AI",
+  "input": "Forms with more than one page.",
+  "action": "Use smartfill_next_page, then repeat steps 28 to 30 for each page. It never presses the last button. Without the chat link the person presses Next and says so.",
+  "check": "The tool says this is the last page, or no Next is left.",
+  "fail": "Next refuses: a required box is open or two buttons fit. The person presses it."
+ },
+ {
+  "n": 32,
+  "phase": "7 Read back and fix",
+  "title": "Read the page back",
+  "who": "AI",
+  "input": "Filled forms.",
+  "action": "Read each form again with all=true, or look at the page. Count filled, open, left for the person.",
+  "check": "Numbers written per form. \"Filled\" is used only for boxes read back.",
+  "fail": "The link shows a status, not the value. Where the value matters, look at the page or say it was not read."
+ },
+ {
+  "n": 33,
+  "phase": "7 Read back and fix",
+  "title": "Look for wrong answers",
+  "who": "AI",
+  "input": "What was sent, per form.",
+  "action": "Read the answers against the questions: right box, right date, not overstated, not the same essay twice, nothing the posting does not say. A worker filled them: lint_answers.py <transcript> --show.",
+  "check": "Every written answer was read once after filling.",
+  "fail": "Wrong: correct it and read it back. A wrong answer also counts as filled, so counts do not show this."
+ },
+ {
+  "n": 34,
+  "phase": "7 Read back and fix",
+  "title": "Check the files on the form",
+  "who": "Both",
+  "input": "Resume, letter, transcript boxes.",
+  "action": "Check that the file name on the page is the chosen resume. Look at the city box after a file was swapped.",
+  "check": "The page shows the right file name, or the form is marked \"file not checked\".",
+  "fail": "Upload failed: the person attaches it by hand. List the full path for them."
+ },
+ {
+  "n": 35,
+  "phase": "7 Read back and fix",
+  "title": "List what only the person may answer",
+  "who": "AI",
+  "input": "Open boxes.",
+  "action": "Collect self-identification, signatures, legal statements, references, \"submitted by the applicant\" checks, codes, CAPTCHAs, uploads, unknown facts.",
+  "check": "Each open required box has a reason and a link.",
+  "fail": "The same question on several forms: ask once and use the answer everywhere it is the same question. An answer that will be asked again goes into profile.md."
+ },
+ {
+  "n": 36,
+  "phase": "7 Read back and fix",
+  "title": "Say ready or not ready",
+  "who": "AI",
+  "input": "Results of steps 32 to 35.",
+  "action": "Mark each form checked, then ready, or needs_person --open \"<boxes>\" --why \"<what they must do>\".",
+  "check": "No form is ready while a required box is open.",
+  "fail": "Not sure whether a box is required: treat it as required."
+ },
+ {
+  "n": 37,
+  "phase": "8 Handover to submit",
+  "title": "Hand over the list",
+  "who": "AI",
+  "input": "All forms.",
+  "action": "Give one table: ready forms first, then those that need something, with the exact box, then the ones not filled and why. Closest deadline first.",
+  "check": "Each form shows link, resume, what to check and what is open.",
+  "fail": "Tabs were closed: say that the form must be filled again and that nothing was sent."
+ },
+ {
+  "n": 38,
+  "phase": "8 Handover to submit",
+  "title": "The person checks and submits",
+  "who": "Person",
+  "input": "The list.",
+  "action": "They read each form, finish the open boxes and press Submit themselves.",
+  "check": "The person says which numbers they submitted.",
+  "fail": "Site error on Submit: keep the tab open, note the message, try again later or in a new tab."
+ },
+ {
+  "n": 39,
+  "phase": "8 Handover to submit",
+  "title": "Note what was submitted",
+  "who": "AI",
+  "input": "The person's message.",
+  "action": "For each of those numbers: set <n> submitted --by person --proof \"<their words>\". One they filled by hand also needs --why \"filled by hand\". Leave the others as they are.",
+  "check": "The ledger matches what they said.",
+  "fail": "\"Did most of them\": ask which ones, or wait for the emails."
+ },
+ {
+  "n": 40,
+  "phase": "9 Email confirmations",
+  "title": "Search the email, reading only",
+  "who": "AI",
+  "input": "Email access and the date of the last check.",
+  "action": "Search from the last check on for application, received, thank you, next step, assessment, interview, unfortunately. Read sender, subject and time from the list. Look in spam and other folders too. Put the time of the newest email in the proof of this step and in lessons.md: the next check starts there.",
+  "check": "A list with company, role if named, date and kind.",
+  "fail": "No access: ask the person to paste the subjects, or skip and leave Confirmation at \"Not found\". Never repeat a security code."
+ },
+ {
+  "n": 41,
+  "phase": "9 Email confirmations",
+  "title": "Match emails to forms",
+  "who": "AI",
+  "input": "The list from step 40.",
+  "action": "Save it as emails.json and run tracker.py confirm --file emails.json --dry-run. It matches by job id, then company and role, then by count.",
+  "check": "Each email is matched, or listed as not certain.",
+  "fail": "Email names no role: match only when the number of emails equals the number of open applications there, and say it was by count."
+ },
+ {
+  "n": 42,
+  "phase": "9 Email confirmations",
+  "title": "Act on the rest",
+  "who": "Both",
+  "input": "Interviews, tests, rejections, missing emails.",
+  "action": "Show interviews and tests first, with their dates. For a submitted form without an email after two days, suggest looking at the site's status page.",
+  "check": "Every email that needs an answer is in front of the person.",
+  "fail": "Unknown sender asking for money, ID or bank details: treat as a scam, do not open links, tell the person."
+ },
+ {
+  "n": 43,
+  "phase": "10 Tracker",
+  "title": "Update the tracker",
+  "who": "AI",
+  "input": "Confirmed and submitted forms.",
+  "action": "Run tracker.py bump for a new copy, then run_state.py export --file submitted.json, tracker.py add --file submitted.json and tracker.py confirm --file emails.json. In the ledger, for each form with a receipt: run_state.py set <n> confirmed --by email --proof \"<sender, subject, date>\". Only submitted forms, or ones with a receipt, become Applied.",
+  "check": "The command lists what changed.",
+  "fail": "Locked: close Excel. A column is missing: Company, Role, Status and Confirmation must be there, tracker.py names the missing one. Others are optional."
+ },
+ {
+  "n": 44,
+  "phase": "10 Tracker",
+  "title": "Check the tracker",
+  "who": "AI",
+  "input": "Old and new file.",
+  "action": "Run tracker.py compare old new.",
+  "check": "Only the rows you meant to change are different.",
+  "fail": "Something else changed: throw the new copy away and start from the old one."
+ },
+ {
+  "n": 45,
+  "phase": "11 Referrals",
+  "title": "Refresh the matches",
+  "who": "Both",
+  "input": "LinkedIn's own export, if the person asked for it.",
+  "action": "Run referrals.py build, after the check in step 44. It changes only the Referrals sheet. The export lists only where people work now; the sheet has a search link for past ones.",
+  "check": "The Referrals sheet has a row or a search link for each open company.",
+  "fail": "No export yet: the person requests it at LinkedIn, Settings, Data privacy, Get a copy of your data, Connections. Never scrape LinkedIn."
+ },
+ {
+  "n": 46,
+  "phase": "11 Referrals",
+  "title": "Draft the messages",
+  "who": "AI",
+  "input": "Referrals sheet.",
+  "action": "Draft one short message per person. Say \"I applied\" only for submitted forms. The person sends them.",
+  "check": "Every draft is true and nothing was sent.",
+  "fail": "No shared tie: ask about their work, not for a referral."
+ },
+ {
+  "n": 47,
+  "phase": "12 Deadlines and lessons",
+  "title": "List the deadlines",
+  "who": "AI",
+  "input": "Tracker.",
+  "action": "Run tracker.py due. Put anything that needs other people first, like recommendation letters and transcripts.",
+  "check": "The person has a dated list for the next 14 days.",
+  "fail": "No date in the posting: write \"rolling\", not a guess."
+ },
+ {
+  "n": 48,
+  "phase": "12 Deadlines and lessons",
+  "title": "List the follow-ups",
+  "who": "AI",
+  "input": "Tracker.",
+  "action": "From tracker.py due, name who to follow up with and draft it. One follow-up per application.",
+  "check": "Each has a date and a draft, or \"nothing due\".",
+  "fail": "The posting says not to contact them: leave it out."
+ },
+ {
+  "n": 49,
+  "phase": "12 Deadlines and lessons",
+  "title": "Write down what was learned",
+  "who": "AI",
+  "input": "Faults and fixes of this run.",
+  "action": "Add to lessons.md in the home folder: date, system, what happened, cause or \"unknown\", what to do next time. Mark it seen once or proven.",
+  "check": "At least one line, or \"nothing new\".",
+  "fail": "A fact about the person was corrected: update the profile now, not only the notes."
+ },
+ {
+  "n": 50,
+  "phase": "12 Deadlines and lessons",
+  "title": "Close the run",
+  "who": "AI",
+  "input": "run_state.py report.",
+  "action": "Settle every open step, save the report in the run folder (run_state.py report > report.md), run run_state.py close. Tell the person what is submitted, what waits for them and the next date.",
+  "check": "close succeeds and the person has the short report.",
+  "fail": "Something still waits for them: leave the run open and say what."
+ }
+]

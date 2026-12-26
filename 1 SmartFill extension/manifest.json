@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "SmartFill Beta",
+  "version": "3.4.1",
+  "description": "Fills job applications from info you save once. AI is optional: you approve its answers unless you turn that off. Never submits.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "webNavigation",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SmartFill Beta",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://generativelanguage.googleapis.com http://127.0.0.1:47321"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "version_name": "3.4.1 beta 1 (25 Dec 2026)",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsecZGa7QZJ7K1ZHwEUIwZDhzubu3gRF6xR8zLlrxb+o7Kwl+3lwq23aRnQe/AKizpy65ZImMi/CsTlsURVC0GF3l0GoHOEUVh3SYPzi0a/5ranhcwekfzfd/aLVPKiQT5DT6rcnvM1jarlXhYPF0Cbd3vvVDJ9JDwjVM1z2w070cwxg+ygF0eIrd1SUq7ROkxxQf2SVSFqijdDKVsOEthOPf6iI3tATE83mrn6SiH7j+vtQDyGGikau7RtlgN9gZp6EFBzxeSryi89QyYYb1tf8SPOfcSU7OPmuyGyT8DxyLt0TrXZ/PyV/6dFBkiZ6bZtxjnJvFiV3KN0nUDQl/QwIDAQAB",
+  "homepage_url": "https://github.com/aftermaxth/smartfill-beta"
+}

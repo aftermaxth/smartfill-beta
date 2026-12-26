@@ -1,0 +1,10 @@
+{
+ "root": "resumes",
+ "file": "Resume.pdf",
+ "skip": [],
+ "fallback": "General",
+ "rows": [
+  {"id": "General", "words": "", "file": "Resume.pdf"}
+ ],
+ "examples": {}
+}
