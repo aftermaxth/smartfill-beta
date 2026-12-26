@@ -51,7 +51,7 @@ OpenCode      opencode mcp add smartfill -- node "REPO/2 Chat link/smartfill-lin
    - Gemini CLI, Codex, OpenCode: `~/.agents/skills/smartfill`
    - Another app, or no copying wanted: read `3 Skill/smartfill/SKILL.md` and follow it from here.
 
-   If that folder already exists, ask before you replace it. Check the copy with `python "<skill folder>/scripts/test_skill.py"`: it takes about ten seconds and uses made-up data.
+   If that folder already exists, ask before you replace it. Check the copy with `python "<skill folder>/scripts/test_skill.py"`: it takes about ten seconds and uses made-up data. The tracker and its tests need `openpyxl`. If it is missing, ask, then run `python -m pip install openpyxl`.
 
 **5. Restart the AI app** so it finds the new tools and skill. Tell the person to come back and say: "help me apply to jobs with SmartFill".
 
