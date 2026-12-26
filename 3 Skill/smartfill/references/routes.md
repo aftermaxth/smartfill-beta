@@ -50,14 +50,14 @@ In the panel under "Left for you", **Ask a chat AI** copies the open questions a
 Make one answer sheet per form: question, answer, box type, in the order of the page, essays with their length. Contact details too, as they are in the profile. The person copies, you check a list of what is still open.
 
 ## Setting up SmartFill
-**This is the beta copy of the skill.** It came in a folder named "SmartFill Beta". Use the extension and the chat link from that folder, not the ones from the Chrome Web Store or GitHub: the beta link accepts only the beta extension. Ask where they unpacked it. "START HERE.txt" there has the same steps. The beta can do route A: it reads "urls" and can fill without asking, once they tick that.
+**This is the beta copy of the skill.** It came with a folder named "SmartFill Beta" (the zip) or "smartfill-beta" (a clone of https://github.com/aftermaxth/smartfill-beta). Use the extension and the chat link from that folder, not the ones from the Chrome Web Store or the main SmartFill repo: the beta link accepts only the beta extension. Ask where that folder is. "AGENTS.md" there has the same steps for an AI, "START HERE.txt" for people. The beta can do route A: it reads "urls" and can fill without asking, once they tick that.
 1. Extension: they type chrome://extensions in the address bar, turn on Developer mode, press Load unpacked and pick the folder "1 SmartFill extension". A SmartFill from the store: turn it off there first, two copies would fill the same form. Then they fill in My info.
    - Find it again: the puzzle piece at the top right of Chrome, then the pin next to SmartFill.
    - The side panel is the tall strip on the right of the page. The popup is the small window under the icon. Use the panel: the code box and the checks are only there.
    - An address such as chrome://extensions does not open from a link. Type it in the address bar.
    - Route C and "one form by hand" need nothing below this line.
 2. Practice application, a made-up company: https://aftermaxth.github.io/smartfill/try.html . Use it for steps 3 and 4.
-3. Chat link: the folder "2 Chat link", needs Node 18 or newer (a free program from nodejs.org that runs the link). Add it to the AI app with the line for that app in references/ai-apps.md, with this folder in the place of "<folder>/chat-link".
+3. Chat link: the folder "2 Chat link", needs Node 18 or newer (a free program from nodejs.org that runs the link). Add it to the AI app with the line for that app in references/ai-apps.md, with the full path of the beta folder in the place of "<folder>".
    Installing software is the person's decision: say what it does and ask.
 4. No ID is needed: the beta link already knows the beta extension.
 5. The link listens on port 47321 of this computer. Never stop the program on that port: it may be the link of another chat.

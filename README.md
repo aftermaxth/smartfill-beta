@@ -25,7 +25,17 @@ Built by [aftermaxth](https://github.com/aftermaxth).
 - Many fixes for dates, phone numbers, dropdowns and name boxes.
 - A skill that walks your AI through the whole search: finding jobs, filling forms, tracking and follow-ups.
 
-## Install in about 5 minutes
+## Let your AI set it up
+
+Paste this into Claude Code, Gemini CLI, Codex or another AI that can run commands:
+
+```
+Clone https://github.com/aftermaxth/smartfill-beta into a permanent folder on my computer, read AGENTS.md, and help me set it up one step at a time.
+```
+
+It does the setup it can and walks you through the Chrome part, which only you can do. AI assistants: start with [AGENTS.md](AGENTS.md).
+
+## Install it yourself in about 5 minutes
 
 1. [Download the zip](https://github.com/aftermaxth/smartfill-beta/releases/latest/download/SmartFill-Beta.zip) and unzip it somewhere it can stay, such as Documents.
 2. Already have SmartFill from the Chrome Web Store? Turn it off first at `chrome://extensions`.

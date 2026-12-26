@@ -9,6 +9,10 @@ Unzip the whole folder first and keep it somewhere it can stay, such as
 Documents. If you move or delete it, the extension stops working.
 
 
+SHORTCUT: have an AI that can run commands (Claude Code, Gemini CLI, Codex)?
+Open it in this folder and say: "Read AGENTS.md and help me set this up."
+
+
 PART 1: THE EXTENSION (about 5 minutes, everyone)
 
 1. If you have SmartFill from the store, turn it off at chrome://extensions,

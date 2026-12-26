@@ -23,11 +23,11 @@ It is a standard MCP server, a small program the AI app starts by itself. Get th
 
 | App | How |
 |---|---|
-| Claude Code | `claude mcp add --scope user smartfill -- node "<folder>/chat-link/smartfill-link.mjs"` |
-| Claude Desktop | Settings, Extensions, Advanced settings, Install unpacked extension, pick the chat-link folder |
-| Gemini CLI | `gemini mcp add -s user smartfill node "<folder>/chat-link/smartfill-link.mjs"` |
-| Codex, ChatGPT desktop app | `codex mcp add smartfill -- node "<folder>/chat-link/smartfill-link.mjs"`; both share the settings in ~/.codex/config.toml |
-| OpenCode | `opencode mcp add smartfill -- node "<folder>/chat-link/smartfill-link.mjs"` |
+| Claude Code | `claude mcp add --scope user smartfill -- node "<folder>/2 Chat link/smartfill-link.mjs"` |
+| Claude Desktop | Settings, Extensions, Advanced settings, Install unpacked extension, pick the folder "2 Chat link" |
+| Gemini CLI | `gemini mcp add -s user smartfill node "<folder>/2 Chat link/smartfill-link.mjs"` |
+| Codex, ChatGPT desktop app | `codex mcp add smartfill -- node "<folder>/2 Chat link/smartfill-link.mjs"`; both share the settings in ~/.codex/config.toml |
+| OpenCode | `opencode mcp add smartfill -- node "<folder>/2 Chat link/smartfill-link.mjs"` |
 | Another app | add a local (stdio) MCP server: command `node`, one argument, the full path of smartfill-link.mjs |
 
 One app at a time: the link uses one port, and a second app may take it over or fail. Test it with the practice application before a real form.

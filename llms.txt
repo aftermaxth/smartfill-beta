@@ -1,0 +1,14 @@
+# SmartFill Beta
+
+> A free Chrome extension that fills in job applications from details a person saved once, with an optional local MCP server and an AI skill. It never submits. Built by aftermaxth.
+
+Clone: git clone https://github.com/aftermaxth/smartfill-beta.git
+No build step. AI assistants start with AGENTS.md.
+
+## Docs
+
+- [AI setup and usage guide](https://raw.githubusercontent.com/aftermaxth/smartfill-beta/main/AGENTS.md): setup, rules, troubleshooting, updates
+- [Skill](https://raw.githubusercontent.com/aftermaxth/smartfill-beta/main/3%20Skill/smartfill/SKILL.md): the whole job application process
+- [Chat link](https://raw.githubusercontent.com/aftermaxth/smartfill-beta/main/2%20Chat%20link/README.md): the MCP server and its tools
+- [Guide for people](https://raw.githubusercontent.com/aftermaxth/smartfill-beta/main/START%20HERE.txt): the same setup by hand
+- [Privacy](https://raw.githubusercontent.com/aftermaxth/smartfill-beta/main/PRIVACY.md): what leaves the computer
